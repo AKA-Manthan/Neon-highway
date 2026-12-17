@@ -1,106 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#08111f">
-<title>Neon Highway Racing</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#08111f"><title>Neon Highway Racing V4</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:12px;background:radial-gradient(circle at 50% 0,#1d3558,#080d18 70%);color:#fff;font-family:system-ui,Arial,sans-serif;display:flex;justify-content:center}
-.app{width:min(100%,440px);text-align:center}h1{font-size:29px;letter-spacing:2px;margin:4px 0}.tag{font-size:12px;color:#b9cbe5;margin:0 0 12px}
-.top{display:flex;justify-content:space-between;gap:8px;margin:8px 0}.chip{background:#172740;border:1px solid #3b587e;border-radius:12px;padding:8px 10px;font-weight:800;flex:1}.chip small{display:block;color:#a9bedc;font-size:9px;letter-spacing:1px}
-.panel{background:#101e32;border:1px solid #385578;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 10px 28px #0005}
-h2{margin:4px 0 8px;font-size:21px}.muted{color:#b5c7e2;font-size:13px;margin:4px 0 12px}
-button{border:1px solid #7899c4;background:linear-gradient(#294b76,#172d4b);color:#fff;font-weight:800;border-radius:12px;min-height:43px;padding:0 14px;font-size:14px;touch-action:manipulation}
-button:active{transform:translateY(2px)}button:disabled{opacity:.45}
-.primary{background:linear-gradient(#20a879,#12664e);border-color:#65e0b2;min-width:150px}.gold{background:linear-gradient(#b98520,#77500c);border-color:#f2c85d}
-.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.cars{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.carCard{border:1px solid #405d80;border-radius:12px;background:#172740;padding:10px 6px}.carCard.selected{outline:2px solid #62e5b0}.carIcon{font-size:37px;line-height:1.4}.carName{font-weight:800;font-size:13px}.carCost{font-size:11px;color:#f5d16d;margin:3px 0 8px}
-#gameArea{display:none}.stage{position:relative;border:2px solid #6585b0;border-radius:16px;overflow:hidden;background:#263c32}canvas{display:block;width:100%;height:auto;aspect-ratio:360/560;touch-action:none}
-.controls{display:flex;justify-content:center;gap:14px;margin:9px}.controls button{width:88px;font-size:22px}.tools button{min-height:36px;font-size:12px}
-#message{min-height:18px;color:#f4d16a;font-size:12px;margin:7px}
-.hidden{display:none!important}.foot{font-size:11px;color:#9eb2cf;margin:10px 0}
-</style>
-</head>
-<body><main class="app">
-<h1>🏁 NEON HIGHWAY</h1><p class="tag">DODGE TRAFFIC · COLLECT COINS · UNLOCK CARS</p>
-<div class="top"><div class="chip"><small>YOUR COINS</small>🪙 <span id="wallet">0</span></div><div class="chip"><small>BEST SCORE</small><span id="best">0</span></div></div>
-
-<section id="home">
- <div class="panel">
-  <h2>Choose your ride</h2><p class="muted">Pick a car. Earn coins during races to unlock more.</p>
-  <div class="cars" id="garage"></div>
-  <p id="message"></p>
-  <div class="row"><button class="primary" id="start">START RACE</button><button id="how">HOW TO PLAY</button></div>
- </div>
-</section>
-
-<section id="gameArea">
- <div class="top"><div class="chip"><small>SCORE</small><span id="score">0</span></div><div class="chip"><small>LEVEL</small><span id="level">1</span></div><div class="chip"><small>RACE COINS</small><span id="raceCoins">0</span></div></div>
- <div class="stage"><canvas id="road" width="360" height="560"></canvas></div>
- <div class="controls"><button id="left">◀</button><button id="right">▶</button></div>
- <div class="row tools"><button id="pause">Ⅱ PAUSE</button><button id="sound">🔊 SOUND ON</button><button id="homeBtn">⌂ GARAGE</button></div>
-</section>
-
-<section id="result" class="panel hidden">
- <h2 id="resultTitle">Race over!</h2><p class="muted" id="resultText"></p>
- <div class="row"><button class="primary" id="again">RACE AGAIN</button><button id="backGarage">GARAGE</button></div>
-</section>
-<p class="foot">Tip: use ◀ ▶ or keyboard arrow keys. Avoid traffic and collect gold coins.</p>
-</main>
+*{box-sizing:border-box}body{margin:0;padding:12px;background:radial-gradient(circle at top,#203d63,#070c16 72%);color:white;font-family:system-ui,Arial;display:flex;justify-content:center}.app{width:min(100%,460px);text-align:center}h1{margin:4px 0;letter-spacing:2px}.tag,.muted,.small{color:#b7c9e3;font-size:12px}.panel{background:#101e32;border:1px solid #3b587e;border-radius:15px;padding:13px;margin:10px 0}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.chip{background:#172740;border:1px solid #3b587e;border-radius:10px;padding:7px;font-weight:bold}.chip small{display:block;color:#a9bfdf;font-size:9px}button,select{background:linear-gradient(#294b76,#172d4b);color:white;border:1px solid #7899c4;border-radius:11px;min-height:42px;padding:0 12px;font-weight:bold;touch-action:manipulation}.primary{background:linear-gradient(#20a879,#12664e);border-color:#65e0b2}.gold{background:linear-gradient(#b98520,#77500c)}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.cars{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.car{background:#172740;border:1px solid #405d80;border-radius:12px;padding:8px}.car.sel{outline:2px solid #62e5b0}.carIcon{font-size:32px}.carName{font-size:12px;font-weight:bold}.cost{font-size:11px;color:#f4d16a;margin:3px}#game{display:none}.stage{border:2px solid #6585b0;border-radius:15px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:360/560}.controls{display:flex;justify-content:center;gap:9px;margin:8px}.controls button{width:78px;font-size:20px}.nitro{width:115px!important;background:linear-gradient(#c05c18,#71310f)}.bar{height:9px;background:#263b56;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#21d6ef,#8dffb4)}#result{display:none}.hidden{display:none!important}.small{font-size:11px}
+</style></head><body><main class="app">
+<h1>🏁 NEON HIGHWAY</h1><p class="tag">RACE · BOOST · EXPLORE · BEAT YOUR BEST</p>
+<div class="hud"><div class="chip"><small>COINS</small>🪙 <span id="wallet">0</span></div><div class="chip"><small>BEST</small><span id="best">0</span></div><div class="chip"><small>MAP</small><span id="mapLabel">CITY</span></div></div>
+<section id="home" class="panel"><h2>Choose your ride</h2><p class="muted">Unlock cars with coins earned in races.</p><div class="cars" id="garage"></div><h3>Choose your map</h3><select id="mapSelect"><option value="city">🌃 Neon City</option><option value="desert">🏜️ Desert Run</option><option value="night">🌌 Midnight Highway</option></select><p><button class="primary" id="start">START RACE</button> <button id="how">HOW TO PLAY</button></p><p id="message" class="small"></p><button id="boardBtn">🏆 LOCAL LEADERBOARD</button><div id="board" class="hidden"><ol id="scores" style="text-align:left"></ol><p class="small">Scores are saved on this device only. A global leaderboard needs an online database/server.</p></div></section>
+<section id="game"><div class="hud"><div class="chip"><small>SCORE</small><span id="score">0</span></div><div class="chip"><small>RACE COINS</small><span id="raceCoins">0</span></div><div class="chip"><small>LEVEL</small><span id="level">1</span></div></div><div class="stage"><canvas id="road" width="360" height="560"></canvas></div><p class="small">NITRO BOOST</p><div class="bar"><i id="nitroFill"></i></div><div class="controls"><button id="left">◀</button><button class="nitro" id="boost">⚡ NITRO</button><button id="right">▶</button></div><div class="row"><button id="pause">Ⅱ PAUSE</button><button id="sound">🔊 SOUND</button><button id="garageBtn">⌂ GARAGE</button></div></section>
+<section id="result" class="panel"><h2>🏁 RACE OVER</h2><p id="resultText" class="muted"></p><button class="primary" id="again">RACE AGAIN</button> <button id="back">GARAGE</button></section>
+<p class="small">Steer with buttons or arrow keys. Avoid traffic, collect coins and use nitro.</p></main>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);
-const cars=[
- {id:'blue',name:'Blue Comet',emoji:'🚙',color:'#12b8ff',cost:0},
- {id:'red',name:'Red Rocket',emoji:'🏎️',color:'#ff5353',cost:60},
- {id:'gold',name:'Golden Flash',emoji:'🚕',color:'#f3bd35',cost:120},
- {id:'purple',name:'Purple Storm',emoji:'🚘',color:'#a879ff',cost:200}
-];
-let wallet=+(localStorage.getItem('nhCoins')||0),best=+(localStorage.getItem('nhBest')||0),owned=JSON.parse(localStorage.getItem('nhOwned')||'["blue"]'),selected=localStorage.getItem('nhSelected')||'blue';
-let lane=1,traffic=[],coins=[],score=0,raceCoins=0,running=false,paused=false,frame=0,roadOffset=0,pace=3,last=0,soundOn=true,audio=null;
-const canvas=$('road'),ctx=canvas.getContext('2d'),W=360,H=560,lanes=[100,180,260];
-function save(){localStorage.setItem('nhCoins',wallet);localStorage.setItem('nhBest',best);localStorage.setItem('nhOwned',JSON.stringify(owned));localStorage.setItem('nhSelected',selected)}
-function beep(freq=500,dur=.08){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),v=audio.createGain();o.frequency.value=freq;v.gain.value=.04;o.connect(v);v.connect(audio.destination);o.start();v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.stop(audio.currentTime+dur)}catch(e){}}
-function updateTop(){$('wallet').textContent=wallet;$('best').textContent=best}
-function renderGarage(){
- $('garage').innerHTML='';
- cars.forEach(c=>{
-  const isOwned=owned.includes(c.id),isSelected=selected===c.id;
-  const card=document.createElement('div');card.className='carCard'+(isSelected?' selected':'');
-  const icon=document.createElement('div');icon.className='carIcon';icon.textContent=c.emoji;
-  const name=document.createElement('div');name.className='carName';name.textContent=c.name;
-  const cost=document.createElement('div');cost.className='carCost';cost.textContent=isOwned?(isSelected?'SELECTED':'UNLOCKED'):`🪙 ${c.cost} coins`;
-  const btn=document.createElement('button');btn.textContent=isOwned?(isSelected?'SELECTED':'SELECT'):'UNLOCK';
-  btn.disabled=isSelected;
-  btn.className=isOwned?'':'gold';
-  btn.addEventListener('click',()=>{if(isOwned){selected=c.id;save();renderGarage()}else if(wallet>=c.cost){wallet-=c.cost;owned.push(c.id);selected=c.id;save();updateTop();renderGarage();$('message').textContent=c.name+' unlocked!'}else{$('message').textContent='You need '+(c.cost-wallet)+' more coins to unlock this car.';beep(180)}});
-  card.append(icon,name,cost,btn);$('garage').append(card);
- });
-}
-function rect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawCar(x,y,color){
- ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y+29,23,8,0,0,Math.PI*2);ctx.fill();
- rect(x-19,y-34,38,68,10,color);rect(x-13,y-22,26,22,5,'#c5f2ff');rect(x-13,y+8,26,14,4,'#33445a');
- rect(x-16,y-29,8,6,2,'#fff4b0');rect(x+8,y-29,8,6,2,'#fff4b0');rect(x-16,y+25,8,6,2,'#ff5555');rect(x+8,y+25,8,6,2,'#ff5555');
- ctx.fillStyle='#111';ctx.fillRect(x-22,y-20,4,14);ctx.fillRect(x+18,y-20,4,14);ctx.fillRect(x-22,y+12,4,14);ctx.fillRect(x+18,y+12,4,14);
-}
-function background(){ctx.fillStyle='#28533e';ctx.fillRect(0,0,W,H);for(let y=-30+(roadOffset%60);y<H;y+=60){ctx.fillStyle='#d5d7c9';ctx.fillRect(18,y,8,30);ctx.fillRect(334,y,8,30)}ctx.fillStyle='#343b48';ctx.fillRect(48,0,264,H);ctx.fillStyle='#f5f1dc';ctx.fillRect(48,0,5,H);ctx.fillRect(307,0,5,H);ctx.fillStyle='#d8dce5';for(let x of [136,224])for(let y=-60+(roadOffset%60);y<H;y+=60)ctx.fillRect(x-2,y,4,32)}
-function draw(){background();coins.forEach(o=>{ctx.fillStyle='#ffd84a';ctx.beginPath();ctx.arc(o.x,o.y,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8d5c00';ctx.font='bold 12px Arial';ctx.fillText('$',o.x-4,o.y+4)});traffic.forEach(t=>drawCar(t.x,t.y,t.color));drawCar(lanes[lane],470,cars.find(c=>c.id===selected).color);if(paused){ctx.fillStyle='#06101d99';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 28px system-ui';ctx.fillText('PAUSED',180,275);ctx.textAlign='left'}}
+const $=id=>document.getElementById(id),cars=[['blue','Blue Comet','🚙','#12b8ff',0],['red','Red Rocket','🏎️','#ff5353',60],['gold','Golden Flash','🚕','#f3bd35',120],['purple','Purple Storm','🚘','#a879ff',200]];
+let wallet=+(localStorage.nh4Coins||0),best=+(localStorage.nh4Best||0),owned=JSON.parse(localStorage.nh4Owned||'["blue"]'),selected=localStorage.nh4Selected||'blue',map=localStorage.nh4Map||'city';
+let lane=1,traffic=[],coins=[],score=0,raceCoins=0,running=false,paused=false,frame=0,offset=0,pace=3,last=0,nitro=100,boosting=false,sound=true,audio=null;
+const c=$('road'),x=c.getContext('2d'),lanes=[100,180,260],themes={city:['#172d3d','#202b3b','#e5f2ff','#29d9ff'],desert:['#8a5428','#4b4038','#ffe3a1','#ffb347'],night:['#101a38','#151b2d','#7e91c9','#a78bfa']};
+function save(){localStorage.nh4Coins=wallet;localStorage.nh4Best=best;localStorage.nh4Owned=JSON.stringify(owned);localStorage.nh4Selected=selected;localStorage.nh4Map=map}
+function beep(f=500,d=.07){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
+function top(){ $('wallet').textContent=wallet;$('best').textContent=best;$('mapLabel').textContent=map.toUpperCase();$('mapSelect').value=map}
+function garage(){ $('garage').innerHTML='';cars.forEach(a=>{let own=owned.includes(a[0]),sel=selected===a[0],d=document.createElement('div');d.className='car'+(sel?' sel':'');d.innerHTML='<div class="carIcon">'+a[2]+'</div><div class="carName">'+a[1]+'</div><div class="cost">'+(own?(sel?'SELECTED':'UNLOCKED'):'🪙 '+a[4]+' coins')+'</div>';let b=document.createElement('button');b.textContent=own?(sel?'SELECTED':'SELECT'):'UNLOCK';b.disabled=sel;b.className=own?'':'gold';b.onclick=()=>{if(own){selected=a[0];save();garage()}else if(wallet>=a[4]){wallet-=a[4];owned.push(a[0]);selected=a[0];save();top();garage();$('message').textContent=a[1]+' unlocked!'}else $('message').textContent='You need '+(a[4]-wallet)+' more coins.'};d.append(b);$('garage').append(d)})}
+function car(px,py,color){x.save();x.shadowColor=color;x.shadowBlur=12;x.fillStyle='#0008';x.beginPath();x.ellipse(px,py+28,23,8,0,0,7);x.fill();x.fillStyle=color;x.beginPath();x.roundRect(px-19,py-34,38,68,10);x.fill();x.shadowBlur=0;x.fillStyle='#bdeeff';x.beginPath();x.roundRect(px-13,py-22,26,22,5);x.fill();x.fillStyle='#253b55';x.fillRect(px-13,py+8,26,14);x.fillStyle='#fff3a5';x.fillRect(px-15,py-29,7,5);x.fillRect(px+8,py-29,7,5);x.fillStyle='#ff5656';x.fillRect(px-15,py+25,7,5);x.fillRect(px+8,py+25,7,5);x.restore()}
+function bg(){let t=themes[map];x.fillStyle=t[0];x.fillRect(0,0,360,560);x.fillStyle=t[1];x.fillRect(48,0,264,560);x.fillStyle=t[2];x.fillRect(48,0,4,560);x.fillRect(308,0,4,560);x.fillStyle=t[3];x.globalAlpha=.5;x.fillRect(51,0,2,560);x.fillRect(307,0,2,560);x.globalAlpha=1;for(let y=-60+(offset%60);y<560;y+=60){x.fillStyle='#d8e2f0';for(let xx of [136,224])x.fillRect(xx-2,y,4,32);x.fillStyle=map==='desert'?'#e5b66d':'#8497a8';x.fillRect(18,y,8,30);x.fillRect(334,y,8,30)}if(map==='city'){for(let y=25;y<560;y+=110){x.fillStyle='#2a4562';x.fillRect(3,y,34,48);x.fillRect(323,y+24,34,48);x.fillStyle='#ffe28a';for(let j=0;j<3;j++){x.fillRect(9+j*9,y+8,4,5);x.fillRect(329+j*9,y+32,4,5)}}}if(map==='night'){x.fillStyle='#fff';for(let i=0;i<18;i++){x.globalAlpha=.35;x.fillRect(i*47%360,i*83%560,2,2)}x.globalAlpha=1}}
+function draw(){bg();coins.forEach(o=>{x.shadowColor='#ffd84a';x.shadowBlur=10;x.fillStyle='#ffd84a';x.beginPath();x.arc(o.x,o.y,9,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#805600';x.font='bold 12px Arial';x.fillText('$',o.x-4,o.y+4)});traffic.forEach(t=>car(t.x,t.y,t.color));car(lanes[lane],470,cars.find(a=>a[0]===selected)[3]);if(boosting){x.fillStyle='#35dfff';x.globalAlpha=.4;x.fillRect(lanes[lane]-12,510,24,45);x.globalAlpha=1}if(paused){x.fillStyle='#06101d99';x.fillRect(0,0,360,560);x.textAlign='center';x.fillStyle='white';x.font='bold 28px system-ui';x.fillText('PAUSED',180,275);x.textAlign='left'}}
 function move(d){if(running&&!paused){lane=Math.max(0,Math.min(2,lane+d));beep(350,.04)}}
-$('left').addEventListener('pointerdown',e=>{e.preventDefault();move(-1)});$('right').addEventListener('pointerdown',e=>{e.preventDefault();move(1)});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1);if(e.key===' '&&running)togglePause()});
-function start(){lane=1;traffic=[];coins=[];score=0;raceCoins=0;frame=0;roadOffset=0;pace=3;running=true;paused=false;last=0;$('home').classList.add('hidden');$('result').classList.add('hidden');$('gameArea').style.display='block';$('score').textContent='0';$('raceCoins').textContent='0';$('level').textContent='1';$('pause').textContent='Ⅱ PAUSE';beep(650,.1);requestAnimationFrame(loop)}
-function finish(){running=false;paused=false;wallet+=raceCoins;if(score>best)best=score;save();updateTop();$('gameArea').style.display='none';$('result').classList.remove('hidden');$('resultTitle').textContent='🏁 RACE OVER';$('resultText').textContent='Score: '+score+' · Coins earned: '+raceCoins+' · Best: '+best;beep(150,.25)}
-function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused)draw();else{last=0;requestAnimationFrame(loop)}}
-function loop(ts){if(!running||paused)return;let dt=Math.min(2,(ts-last)/16.67||1);last=ts;frame+=dt;roadOffset+=pace*dt;pace=3+Math.min(4,Math.floor(score/250)*.35);
-if(frame>Math.max(31,72-score/20)){frame=0;let l=Math.floor(Math.random()*3);traffic.push({x:lanes[l],y:-45,color:['#ff625e','#ffc247','#b78cff','#f1f4f8'][Math.floor(Math.random()*4)]});if(Math.random()<.58)coins.push({x:lanes[Math.floor(Math.random()*3)],y:-30})}
-traffic.forEach(t=>t.y+=pace*dt);coins.forEach(o=>o.y+=pace*dt);traffic=traffic.filter(t=>t.y<H+50);coins=coins.filter(o=>o.y<H+20);
-let px=lanes[lane],py=470;for(let t of traffic){if(Math.abs(t.x-px)<33&&Math.abs(t.y-py)<54){finish();return}}
-coins=coins.filter(o=>{if(Math.abs(o.x-px)<25&&Math.abs(o.y-py)<38){raceCoins++;$('raceCoins').textContent=raceCoins;beep(850,.06);return false}return true});
-score+=Math.max(1,Math.floor(dt));$('score').textContent=score;$('level').textContent=1+Math.floor(score/250);draw();requestAnimationFrame(loop)}
-$('start').addEventListener('click',start);$('again').addEventListener('click',start);$('backGarage').addEventListener('click',()=>{$('result').classList.add('hidden');$('home').classList.remove('hidden');renderGarage()});$('homeBtn').addEventListener('click',()=>{running=false;paused=false;$('gameArea').style.display='none';$('home').classList.remove('hidden');renderGarage()});
-$('pause').addEventListener('click',togglePause);$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';if(soundOn)beep(600,.07)});
-$('how').addEventListener('click',()=>$('message').textContent='Steer left/right, avoid other cars, collect coins. Coins save on this device.');
-updateTop();renderGarage();
+$('left').onpointerdown=e=>{e.preventDefault();move(-1)};$('right').onpointerdown=e=>{e.preventDefault();move(1)};
+document.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '&&running)pause();if(e.key==='Shift')boost()};
+function boost(){if(running&&!paused&&nitro>=25&&!boosting){nitro-=25;boosting=true;beep(900,.15);setTimeout(()=>boosting=false,1800)}}
+$('boost').onpointerdown=e=>{e.preventDefault();boost()};
+function start(){lane=1;traffic=[];coins=[];score=0;raceCoins=0;frame=0;offset=0;pace=3;nitro=100;boosting=false;running=true;paused=false;last=0;$('home').classList.add('hidden');$('result').style.display='none';$('game').style.display='block';$('score').textContent=0;$('raceCoins').textContent=0;$('level').textContent=1;$('nitroFill').style.width='100%';$('pause').textContent='Ⅱ PAUSE';beep(650,.1);requestAnimationFrame(loop)}
+function finish(){running=false;paused=false;wallet+=raceCoins;if(score>best)best=score;let a=JSON.parse(localStorage.nh4Scores||'[]');a.push({score,map});a.sort((u,v)=>v.score-u.score);localStorage.nh4Scores=JSON.stringify(a.slice(0,5));save();top();$('game').style.display='none';$('result').style.display='block';$('resultText').textContent='Score: '+score+' · Coins earned: '+raceCoins+' · Best: '+best;beep(150,.25)}
+function pause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused)draw();else{last=0;requestAnimationFrame(loop)}}
+function loop(ts){if(!running||paused)return;let dt=Math.min(2,(ts-last)/16.67||1);last=ts;frame+=dt;let factor=boosting?1.8:1;offset+=pace*factor*dt;pace=3+Math.min(4,Math.floor(score/250)*.35);if(frame>Math.max(31,72-score/20)){frame=0;let l=Math.floor(Math.random()*3);traffic.push({x:lanes[l],y:-45,color:['#ff625e','#ffc247','#b78cff','#f1f4f8'][Math.floor(Math.random()*4)]});if(Math.random()<.58)coins.push({x:lanes[Math.floor(Math.random()*3)],y:-30})}traffic.forEach(t=>t.y+=pace*factor*dt);coins.forEach(o=>o.y+=pace*factor*dt);traffic=traffic.filter(t=>t.y<610);coins=coins.filter(o=>o.y<580);let px=lanes[lane],py=470;for(let t of traffic)if(Math.abs(t.x-px)<33&&Math.abs(t.y-py)<54){finish();return}coins=coins.filter(o=>{if(Math.abs(o.x-px)<25&&Math.abs(o.y-py)<38){raceCoins++;$('raceCoins').textContent=raceCoins;beep(850,.06);return false}return true});score+=Math.max(1,Math.floor(dt));nitro=Math.min(100,nitro+.035*dt);$('nitroFill').style.width=nitro+'%';$('score').textContent=score;$('level').textContent=1+Math.floor(score/250);draw();requestAnimationFrame(loop)}
+$('start').onclick=start;$('again').onclick=start;$('back').onclick=()=>{$('result').style.display='none';$('home').classList.remove('hidden');garage()};$('garageBtn').onclick=()=>{running=false;$('game').style.display='none';$('home').classList.remove('hidden');garage()};$('pause').onclick=pause;$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 SOUND':'🔇 MUTED';if(sound)beep(600,.07)};$('mapSelect').onchange=e=>{map=e.target.value;save();top()};$('how').onclick=()=>$('message').textContent='Steer left/right, avoid traffic, collect coins. Tap NITRO for a short speed burst.';$('boardBtn').onclick=()=>{let b=$('board');b.classList.toggle('hidden');let a=JSON.parse(localStorage.nh4Scores||'[]');$('scores').innerHTML='';if(!a.length)$('scores').innerHTML='<li>Play a race to record your first score.</li>';a.forEach(s=>{let li=document.createElement('li');li.textContent=s.score+' points · '+s.map;$('scores').append(li)})};top();garage();
 })();
 </script></body></html>
