@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07101e">
-<title>Neon Highway V6.0 — True 3D Racing</title>
+<title>Neon Highway V6.1 — Stable 3D Racing</title>
 <style>
 :root{--cyan:#45dcff;--green:#42e6ae;--gold:#ffc95d;--panel:#12233d;--line:#3d6088}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#060c17;color:#f5f8ff;font-family:system-ui,Arial,sans-serif}
@@ -24,7 +24,7 @@ button:active{transform:translateY(1px)}button:disabled{opacity:.55}.primary{bac
 </style>
 </head>
 <body><main class="app">
-<header class="brand"><h1>🏁 NEON HIGHWAY</h1><p>V6.0 · TRUE 3D STREET RACING</p></header>
+<header class="brand"><h1>🏁 NEON HIGHWAY</h1><p>V6.1 · STABLE 3D STREET RACING</p></header>
 <div class="hud"><div class="chip"><small>YOUR COINS</small>🪙 <span id="wallet">0</span></div><div class="chip"><small>PERSONAL BEST</small><span id="best">0</span></div><div class="chip"><small>ENGINE LEVEL</small><span id="engineLevel">1</span></div></div>
 <section id="home" class="panel">
 <h2>ENTER THE HIGHWAY</h2><p class="muted">A new 3D road. A bigger challenge.</p>
@@ -65,7 +65,7 @@ function box(parent,w,h,d,color,x,y,z,rough=.55,metal=0){let m=new THREE.Mesh(ne
 function makeCar(color,policeCar=false){let group=new THREE.Group();let body=box(group,1.8,.62,3.5,color,0,.65,0,.32,.35);body.castShadow=true;let cabin=box(group,1.35,.62,1.65,policeCar?'#d9e6f5':'#172b43',0,1.17,-.25,.25,.15);cabin.castShadow=true;box(group,1.15,.08,.12,'#9ee9ff',0,1.28,.56,.2,.2);for(let x of [-.94,.94])for(let z of [-1.12,1.12]){let wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,16),mat('#090d14',.9));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.38,z);group.add(wheel)}for(let x of [-.58,.58]){box(group,.34,.16,.1,'#fff2bd',x,.72,1.77,.25);box(group,.34,.15,.1,'#ff354e',x,.66,-1.77,.25)}if(policeCar){box(group,.18,.12,.55,'#f3314e',-.42,1.58,-.15);box(group,.18,.12,.55,'#28dfff',.42,1.58,-.15)}return group}
 function makeTraffic(){let colors=['#ff525e','#ffbd4a','#9b8cff','#d9e7f7','#4ed8a6'];let g=makeCar(colors[Math.floor(Math.random()*colors.length)]);g.scale.setScalar(.92);g.position.set(laneX[Math.floor(Math.random()*3)],0,-105);scene.add(g);traffic.push({mesh:g,lane:laneX.indexOf(g.position.x),z:-105})}
 function makeCoin(){let g=new THREE.Group();let coin=new THREE.Mesh(new THREE.TorusGeometry(.48,.14,8,18),mat('#ffd24d',.25,.7));coin.rotation.x=Math.PI/2;g.add(coin);let center=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.09,16),mat('#e8a91d',.3,.6));center.rotation.x=Math.PI/2;g.add(center);g.position.set(laneX[Math.floor(Math.random()*3)],1.2,-105);scene.add(g);pickups.push({mesh:g,z:-105})}
-function buildWorld(){scene=new THREE.Scene();scene.background=new THREE.Color('#8bb7dc');scene.fog=new THREE.Fog('#8bb7dc',55,190);camera=new THREE.PerspectiveCamera(65,1,.1,260);camera.position.set(0,7.5,13);camera.lookAt(0,0,-20);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.append(renderer.domElement);
+function buildWorld(){scene=new THREE.Scene();scene.background=new THREE.Color('#8bb7dc');scene.fog=new THREE.Fog('#8bb7dc',55,190);camera=new THREE.PerspectiveCamera(65,1,.1,260);camera.position.set(0,7.5,13);camera.lookAt(0,0,-20);renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.shadowMap.enabled=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.append(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd9efff,0x334455,2));let sun=new THREE.DirectionalLight(0xffe2bd,2.2);sun.position.set(-12,24,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 let ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat('#284c3e'));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;ground.position.z=-85;scene.add(ground);
 let road=new THREE.Mesh(new THREE.PlaneGeometry(13,260),mat('#252c37',.95));road.rotation.x=-Math.PI/2;road.position.set(0,-.12,-85);scene.add(road);
@@ -74,32 +74,57 @@ roadSegments=[];for(let x of [-2.15,2.15])for(let z=-205;z<25;z+=12){let dash=ne
 for(let side of [-1,1])for(let i=0;i<34;i++){let z=-i*7-8,x=side*(9+Math.random()*13),height=5+Math.random()*17;let b=new THREE.Mesh(new THREE.BoxGeometry(3+Math.random()*3,height,3+Math.random()*3),mat(i%3?'#526b83':'#394e68'));b.position.set(x,height/2-.1,z);scene.add(b);let winmat=new THREE.MeshStandardMaterial({color:'#b4dfff',emissive:'#426f9b',emissiveIntensity:.5});for(let yy=1;yy<height-1;yy+=2.3){let win=new THREE.Mesh(new THREE.BoxGeometry(.08,.55,2),winmat);win.position.set(x-side*1.52,yy,z);scene.add(win)}}
 player=makeCar(paint);player.position.set(0,0,5);scene.add(player);
 police=makeCar('#f1f5fa',true);police.position.set(0,0,17);scene.add(police);police.visible=false;
-resize();window.addEventListener('resize',resize)}
+resize()}
 function resize(){if(!renderer)return;let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-function disposeWorld(){if(animId)cancelAnimationFrame(animId);if(renderer){renderer.dispose();renderer.domElement.remove()}scene=null;renderer=null;traffic=[];pickups=[]}
+window.addEventListener('resize',resize);
+function disposeObject(object){
+ if(!object)return;
+ object.traverse(child=>{
+  if(child.geometry)child.geometry.dispose();
+  if(child.material){
+   const materials=Array.isArray(child.material)?child.material:[child.material];
+   materials.forEach(material=>material.dispose());
+  }
+ });
+}
+function disposeWorld(){
+ if(animId){cancelAnimationFrame(animId);animId=0;}
+ if(scene){
+  scene.traverse(object=>{
+   if(object.geometry)object.geometry.dispose();
+   if(object.material){
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    materials.forEach(material=>material.dispose());
+   }
+  });
+  scene.clear();
+ }
+ if(renderer){
+  renderer.dispose();
+  if(renderer.domElement.parentNode)renderer.domElement.remove();
+ }
+ scene=null;renderer=null;player=null;police=null;roadSegments=[];
+ traffic=[];pickups=[];
+}
 function updateUI(){$('score').textContent=Math.floor(score);$('raceCoins').textContent=earned;$('nitroFill').style.width=energy+'%';$('chaseFill').style.width=policeDistance+'%';$('policeTag').textContent=mode==='police'?(policeDistance>70?'🚨 DANGER!':'🚨 POLICE PURSUING'):'🚨 POLICE: CLEAR';$('speedTag').textContent='SPEED '+Math.round(speed*(boosting?1.55:1)*5)+' KM/H'}
 function drawFrame(dt){let velocity=speed*(boosting?1.55:1);roadSegments.forEach(d=>{d.position.z+=velocity*dt;if(d.position.z>14)d.position.z-=216});
 traffic.forEach(t=>{t.z+=velocity*dt;t.mesh.position.z=t.z});pickups.forEach(o=>{o.z+=velocity*dt;o.mesh.position.z=o.z;o.mesh.rotation.y+=dt*2.5});
-traffic=traffic.filter(t=>{if(t.z>15){scene.remove(t.mesh);return false}return true});pickups=pickups.filter(o=>{if(o.z>15){scene.remove(o.mesh);return false}return true});
+traffic=traffic.filter(t=>{if(t.z>15){scene.remove(t.mesh);disposeObject(t.mesh);return false}return true});pickups=pickups.filter(o=>{if(o.z>15){scene.remove(o.mesh);disposeObject(o.mesh);return false}return true});
 let target=laneX[lane];player.position.x+=(target-player.position.x)*Math.min(1,dt*9);player.rotation.z+=( -(target-player.position.x)*.045-player.rotation.z)*Math.min(1,dt*5);
 if(mode==='police'){police.visible=true;policeDistance=Math.min(100,policeDistance+dt*(1.7+(score/1800)));police.position.z=player.position.z+12-policeDistance*.09;police.position.x+=(player.position.x-police.position.x)*dt*2.5;police.rotation.y=Math.sin(elapsed*8)*.025; if(policeDistance>=100){finish(false);return}}
 else police.visible=false;
 for(let t of traffic){if(Math.abs(t.z-player.position.z)<2.4&&Math.abs(t.mesh.position.x-player.position.x)<1.5){finish(false);return}}
-for(let i=pickups.length-1;i>=0;i--){let o=pickups[i];if(Math.abs(o.z-player.position.z)<2&&Math.abs(o.mesh.position.x-player.position.x)<1.55){earned++;beep(850,.06);scene.remove(o.mesh);pickups.splice(i,1)}}
+for(let i=pickups.length-1;i>=0;i--){let o=pickups[i];if(Math.abs(o.z-player.position.z)<2&&Math.abs(o.mesh.position.x-player.position.x)<1.55){earned++;beep(850,.06);scene.remove(o.mesh);disposeObject(o.mesh);pickups.splice(i,1)}}
 if(boosting){energy=Math.max(0,energy-26*dt);if(energy<=0)boosting=false}else energy=Math.min(100,energy+8*dt);
 spawnClock+=dt;if(spawnClock>Math.max(.58,1.3-score/900)){spawnClock=0;if(Math.random()<.78)makeTraffic();if(Math.random()<.66)makeCoin()}
 score+=dt*12;speed=Math.min(35,18+engine*1.25+score/260);if(mode==='police'&&score>=1500){finish(true);return}
 camera.position.x+=(player.position.x*.28-camera.position.x)*dt*2;camera.position.y=7.5;camera.position.z=player.position.z+16;camera.lookAt(player.position.x*.18,0,-24);updateUI();renderer.render(scene,camera)}
-function loop(ts){if(!running||paused)return;let dt=Math.min(.045,(ts-last)/1000||.016);last=ts;elapsed+=dt;drawFrame(dt);if(running)animId=requestAnimationFrame(loop)}
-function begin(which){try{mode=which;lane=1;score=0;earned=0;energy=100;speed=18+engine;policeDistance=0;spawnClock=0;elapsed=0;boosting=false;paused=false;running=true;last=0;traffic=[];pickups=[];$('home').classList.add('hidden');$('result').style.display='none';$('game').style.display='block';$('mode').textContent=which==='police'?'CHASE':'RACE';$('score').textContent='0';$('raceCoins').textContent='0';$('pause').textContent='Ⅱ PAUSE';buildWorld();beep(650,.1);animId=requestAnimationFrame(loop)}catch(err){running=false;$('message').textContent='3D engine could not start. Try a browser with WebGL enabled. Error: '+err.message;$('game').style.display='none';$('home').classList.remove('hidden')}}
-function finish(won){running=false;paused=false;if(mode==='police'&&won)chases++;coins+=earned;score=Math.floor(score);if(score>best)best=score;let records=JSON.parse(localStorage.nhv5Scores||'[]');records.push({score,mode});records.sort((a,b)=>b.score-a.score);localStorage.nhv5Scores=JSON.stringify(records.slice(0,5));save();refresh();$('game').style.display='none';$('result').style.display='block';$('resultTitle').textContent=won?'🚓 YOU ESCAPED!':'🏁 RACE OVER';$('resultText').textContent='Score: '+score+' · '+(mode==='police'?'Police chase':'Quick race')+' · '+earned+' coins collected';$('earned').textContent='🪙 '+earned;disposeWorld();beep(won?850:160,.2)}
+function loop(ts){animId=0;if(!running||paused||!renderer||!scene)return;let dt=Math.min(.045,(ts-last)/1000||.016);last=ts;elapsed+=dt;drawFrame(dt);if(running)animId=requestAnimationFrame(loop)}
+function begin(which){try{running=false;if(animId){cancelAnimationFrame(animId);animId=0;}if(renderer)disposeWorld();mode=which;lane=1;score=0;earned=0;energy=100;speed=18+engine;policeDistance=0;spawnClock=0;elapsed=0;boosting=false;paused=false;running=true;last=0;traffic=[];pickups=[];$('home').classList.add('hidden');$('result').style.display='none';$('game').style.display='block';$('mode').textContent=which==='police'?'CHASE':'RACE';$('score').textContent='0';$('raceCoins').textContent='0';$('pause').textContent='Ⅱ PAUSE';buildWorld();beep(650,.1);animId=requestAnimationFrame(loop)}catch(err){running=false;$('message').textContent='3D engine could not start. Try a browser with WebGL enabled. Error: '+err.message;$('game').style.display='none';$('home').classList.remove('hidden')}}
+function finish(won){running=false;paused=false;if(mode==='police'&&won)chases++;coins+=earned;score=Math.floor(score);if(score>best)best=score;let records=[];try{records=JSON.parse(localStorage.nhv5Scores||'[]');if(!Array.isArray(records))records=[];}catch(e){records=[];}
+records.push({score,mode});records.sort((a,b)=>b.score-a.score);localStorage.nhv5Scores=JSON.stringify(records.slice(0,5));save();refresh();$('game').style.display='none';$('result').style.display='block';$('resultTitle').textContent=won?'🚓 YOU ESCAPED!':'🏁 RACE OVER';$('resultText').textContent='Score: '+score+' · '+(mode==='police'?'Police chase':'Quick race')+' · '+earned+' coins collected';$('earned').textContent='🪙 '+earned;disposeWorld();beep(won?850:160,.2)}
 function move(d){if(running&&!paused){lane=Math.max(0,Math.min(2,lane+d));beep(320,.035)}}
 function boost(){if(running&&!paused&&energy>=25&&!boosting){boosting=true;beep(950,.15)}}
 $('normalStart').onclick=()=>begin('race');$('policeStart').onclick=()=>begin('police');$('again').onclick=()=>begin(mode);$('toGarage').onclick=()=>{$('result').style.display='none';$('home').classList.remove('hidden')};
 $('left').onpointerdown=e=>{e.preventDefault();move(-1)};$('right').onpointerdown=e=>{e.preventDefault();move(1)};$('boost').onpointerdown=e=>{e.preventDefault();boost()};
-$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(!paused){last=0;animId=requestAnimationFrame(loop)}else if(renderer){renderer.render(scene,camera)}};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 SOUND':'🔇 MUTED';if(sound)beep(600,.06)};
-$('exit').onclick=()=>{running=false;disposeWorld();$('game').style.display='none';$('home').classList.remove('hidden')};
-document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1);if(e.key===' '){e.preventDefault();boost()}if(e.key.toLowerCase()==='p'&&running)$('pause').click()};
-$('upgrade').onclick=()=>{let cost=engine*100;if(coins>=cost){coins-=cost;engine++;save();refresh();$('message').textContent='Engine upgraded to level '+engine+'!'}else $('message').textContent='You need '+(cost-coins)+' more coins.'};
-$('leaderBtn').onclick=()=>{let l=$('leader');l.classList.toggle('hidden');let arr=JSON.pa
+$('pause').oncli
